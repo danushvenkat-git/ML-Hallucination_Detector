@@ -1,0 +1,28 @@
+ML Hallucination Detector — Evaluation Summary
+=======================================================
+Dataset: C:\Users\Sunithashri\.antigravity\ML-Hallucination-Detector\dataset\training_data.csv
+Label source: weakly_supervised_suggestion
+Train/Test split: 65 train / 22 test (stratified, seed=42)
+
+Class Imbalance Analysis:
+Class distribution is imbalanced (0/Factual=21 [24.1%], 1/Hallucinated=66 [75.9%], ratio 3.14:1). A trivial majority-class baseline would already achieve 75.9% accuracy, so accuracy alone is misleading; F1-score, precision, recall, confusion matrix, and ROC-AUC must be inspected—especially false positives where factual answers (class 0) are flagged as hallucinations.
+
+Model: Logistic Regression
+  Test Accuracy : 0.8182
+  Test Precision: 0.8095
+  Test Recall   : 1.0000
+  Test F1-score : 0.8947
+  Test ROC-AUC  : 0.6000
+  Confusion Matrix [[TN, FP], [FN, TP]]: [[1, 4], [0, 17]]
+  5-Fold CV F1 (mean ± std)      : 0.8457 ± 0.0509
+  5-Fold CV ROC-AUC (mean ± std) : 0.4200 ± 0.1204
+
+Model: Random Forest
+  Test Accuracy : 0.7727
+  Test Precision: 0.8333
+  Test Recall   : 0.8824
+  Test F1-score : 0.8571
+  Test ROC-AUC  : 0.5235
+  Confusion Matrix [[TN, FP], [FN, TP]]: [[2, 3], [2, 15]]
+  5-Fold CV F1 (mean ± std)      : 0.8112 ± 0.0544
+  5-Fold CV ROC-AUC (mean ± std) : 0.4367 ± 0.1579

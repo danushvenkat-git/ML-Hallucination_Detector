@@ -1,0 +1,80 @@
+{
+  "dataset_path": "C:\\Users\\Sunithashri\\.antigravity\\ML-Hallucination-Detector\\dataset\\training_data.csv",
+  "label_source": "weakly_supervised_suggestion",
+  "feature_names": [
+    "average_probability",
+    "average_entropy",
+    "mean_token_probability",
+    "std_token_probability",
+    "min_token_probability",
+    "max_token_probability",
+    "mean_entropy",
+    "std_entropy",
+    "min_entropy",
+    "max_entropy"
+  ],
+  "train_size": 65,
+  "test_size": 22,
+  "random_state": 42,
+  "cv_folds": 5,
+  "class_imbalance": {
+    "total_samples": 87,
+    "class_counts": {
+      "0": 21,
+      "1": 66
+    },
+    "imbalance_ratio": 3.14,
+    "majority_baseline_accuracy": 0.7586,
+    "impact_note": "Class distribution is imbalanced (0/Factual=21 [24.1%], 1/Hallucinated=66 [75.9%], ratio 3.14:1). A trivial majority-class baseline would already achieve 75.9% accuracy, so accuracy alone is misleading; F1-score, precision, recall, confusion matrix, and ROC-AUC must be inspected\u2014especially false positives where factual answers (class 0) are flagged as hallucinations."
+  },
+  "models": [
+    {
+      "model_name": "Logistic Regression",
+      "accuracy": 0.8181818181818182,
+      "precision": 0.8095238095238095,
+      "recall": 1.0,
+      "f1_score": 0.8947368421052632,
+      "roc_auc": 0.6,
+      "confusion_matrix": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          17
+        ]
+      ],
+      "cv_accuracy_mean": 0.7384615384615385,
+      "cv_accuracy_std": 0.0784464540552736,
+      "cv_f1_mean": 0.8456615847920196,
+      "cv_f1_std": 0.05086529157886636,
+      "cv_roc_auc_mean": 0.42000000000000004,
+      "cv_roc_auc_std": 0.12036980056845192
+    },
+    {
+      "model_name": "Random Forest",
+      "accuracy": 0.7727272727272727,
+      "precision": 0.8333333333333334,
+      "recall": 0.8823529411764706,
+      "f1_score": 0.8571428571428571,
+      "roc_auc": 0.5235294117647058,
+      "confusion_matrix": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          15
+        ]
+      ],
+      "cv_accuracy_mean": 0.6923076923076923,
+      "cv_accuracy_std": 0.06880209161537815,
+      "cv_f1_mean": 0.8112118240264692,
+      "cv_f1_std": 0.054444208685434856,
+      "cv_roc_auc_mean": 0.4366666666666667,
+      "cv_roc_auc_std": 0.15790292376436016
+    }
+  ]
+}
